@@ -8,7 +8,7 @@ if (!$u || $u['role'] !== 'admin') {
 }
 $h = fn($s) => htmlspecialchars((string) $s);
 
-// gabungan tabel transaksi, users, produk, dan kategori
+// gabungane tabel transksi, usrs, prduk, dan katgri
 $daftar = db()->query("SELECT t.id_transaksi, t.tanggal, u.username, k.nama_game, p.nama_item, t.request_teks,
         t.target_id_game, t.metode_bayar, t.total, t.status
     FROM transaksi t
@@ -17,7 +17,7 @@ $daftar = db()->query("SELECT t.id_transaksi, t.tanggal, u.username, k.nama_game
     JOIN kategori k ON k.id_kategori = p.id_kategori
     ORDER BY t.tanggal DESC, t.id_transaksi DESC")->fetchAll();
 
-// omzet pesanan sukses per kategori
+// omzete pesanan skses per kategori
 $rekap = db()->query("SELECT k.nama_game, COUNT(*) AS jumlah, SUM(t.total) AS omzet
     FROM transaksi t
     JOIN produk p ON p.id_produk = t.id_produk

@@ -80,7 +80,7 @@ function format_tanggal(?string $waktu): string
     return date('j', $t) . ' ' . $bln[(int) date('n', $t) - 1] . ' ' . date('Y, H.i', $t);
 }
 
-// panjang dan potong teks, tetap jalan walau ekstensi mbstring tidak aktif
+// panjang dan potong teks, tetap jalan walau ekstensi mbstring ora aktif
 function panjang(string $s): int
 {
     return function_exists('mb_strlen') ? mb_strlen($s) : strlen($s);
